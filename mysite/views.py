@@ -2,10 +2,10 @@ from django.shortcuts import render
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from .models import User, ZipCode
+import os
 import requests
 
-# Dummy API key for OpenWeather API - replace it with your actual API key
-API_KEY = 'REDACTED'
+API_KEY = os.environ.get('OPENWEATHER_API_KEY')
 
 
 @csrf_exempt
